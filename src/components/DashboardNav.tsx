@@ -8,12 +8,14 @@ import {
   FileSpreadsheet,
   ShieldCheck,
   LogOut,
+  BadgeCheck
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/dashboard/certificates", icon: BadgeCheck, label: "Certificates" },
   { href: "/dashboard/upload", icon: Upload, label: "Upload Certificate" },
   { href: "/dashboard/bulk-upload", icon: FileSpreadsheet, label: "Bulk Upload" },
 ];
@@ -37,7 +39,8 @@ export function DashboardNav() {
               href={item.href}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                pathname === item.href && "bg-muted text-primary"
+                pathname.startsWith(item.href) && pathname.length === item.href.length && "bg-muted text-primary",
+                pathname.startsWith(item.href) && item.href !== "/dashboard" && pathname.length > item.href.length && "bg-muted text-primary"
               )}
             >
               <item.icon className="h-4 w-4" />

@@ -36,10 +36,6 @@ export default function LoginPage() {
               <Label htmlFor="password">Password</Label>
               <Input id="password" type="password" required />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="otp">One-Time Password (OTP)</Label>
-              <Input id="otp" type="text" placeholder="Enter OTP" required />
-            </div>
           </CardContent>
           <CardFooter>
             <Button type="submit" className="w-full">

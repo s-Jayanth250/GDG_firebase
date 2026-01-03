@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Activity, ShieldCheck, Upload } from "lucide-react";
+import { Activity, ShieldCheck, Upload, Award } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export default function DashboardPage() {
     const stats = [
@@ -7,6 +8,15 @@ export default function DashboardPage() {
         { title: "Verifications This Month", value: "2,350", icon: Activity, change: "+180.1% from last month" },
         { title: "Pending Uploads", value: "12", icon: Upload, change: "+2 from yesterday" },
     ];
+
+    const recentCertificates = [
+        {
+            studentName: "Ananya Sharma",
+            course: "B.Tech in Computer Science",
+            date: "2 days ago",
+        },
+    ];
+
   return (
     <>
         <div className="flex items-center">
@@ -45,9 +55,19 @@ export default function DashboardPage() {
                     <CardDescription>You issued 54 certificates this month.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {/* Placeholder for recent certificates list */}
-                     <div className="h-80 flex items-center justify-center bg-muted/50 rounded-md">
-                        <p className="text-muted-foreground">List of recent certificates coming soon.</p>
+                    <div className="space-y-4">
+                        {recentCertificates.map((cert, index) => (
+                            <div key={index} className="flex items-center gap-4">
+                                <Avatar className="hidden h-9 w-9 sm:flex">
+                                    <AvatarFallback><Award /></AvatarFallback>
+                                </Avatar>
+                                <div className="grid gap-1">
+                                    <p className="text-sm font-medium leading-none">{cert.studentName}</p>
+                                    <p className="text-sm text-muted-foreground">{cert.course}</p>
+                                </div>
+                                <div className="ml-auto text-sm text-muted-foreground">{cert.date}</div>
+                            </div>
+                        ))}
                     </div>
                 </CardContent>
             </Card>
