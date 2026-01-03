@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-verification",
+      "description": "A person scanning a QR code on a certificate with a phone, symbolizing digital verification.",
+      "imageUrl": "https://images.unsplash.com/photo-1762330462912-68614f3b9141?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkaWdpdGFsJTIwdmVyaWZpY2F0aW9ufGVufDB8fHx8MTc2NzQ0NzM1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital verification"
+    }
+  ]
 }
