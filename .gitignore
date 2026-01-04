@@ -43,3 +43,13 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 firestore-debug.log
+
+# firebase sensitive files
+.firebase/
+firebase-debug.log
+firestore-debug.log
+storage-debug.log
+
+# firebase credentials
+serviceAccountKey.json
+google-services.json
